@@ -2,7 +2,7 @@
 # Shared shell configuration
 # ============================================================
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$PATH:$HOME/.local/bin"
 
 # History
 HISTFILE="$HOME/.zsh_history"

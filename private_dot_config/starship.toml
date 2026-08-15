@@ -1,7 +1,6 @@
 format = """
 $python\
 $username\
-$hostname\
 $directory\
 $git_branch\
 $git_status\
@@ -13,15 +12,8 @@ $character"""
 
 [username]
 show_always = true
-format = "[$user]($style)@"
 style_user = "bold green"
 style_root = "bold red"
-
-[hostname]
-ssh_only = false
-format = "[$hostname]($style) "
-style = "bold cyan"
-trim_at = "."
 
 [directory]
 format = "[$path]($style)[$read_only]($read_only_style) "
@@ -32,7 +24,6 @@ truncate_to_repo = true
 [git_branch]
 format = "[$symbol$branch]($style) "
 style = "bold purple"
-symbol = " "
 
 [git_status]
 format = "([$all_status$ahead_behind]($style) )"

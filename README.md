@@ -28,10 +28,10 @@ This repository provides a portable developer workstation setup with shared shel
 
 ### Supported Machines
 
-| Machine | Profile | Role |
-|---|---|---|
+| Machine        | Profile    | Role             |
+| -------------- | ---------- | ---------------- |
 | Personal Linux | `personal` | `personal-linux` |
-| Work Linux | `work` | `work-linux` |
+| Work Linux     | `work`     | `work-linux`     |
 
 ### Structure
 
@@ -83,11 +83,11 @@ Machine-local configuration that must not be synchronized is kept outside chezmo
 
 ### Custom Tools
 
-| Tool | Description |
-|---|---|
-| `local-env` | Machine-local environment variables, outside chezmoi |
-| `localz` | Manage `~/.config/zsh/local.zsh` |
-| `check-dotfiles` | Secret scanner, runs as pre-commit hook |
+| Tool             | Description                                          |
+| ---------------- | ---------------------------------------------------- |
+| `local-env`      | Machine-local environment variables, outside chezmoi |
+| `localz`         | Manage `~/.config/zsh/local.zsh`                     |
+| `check-dotfiles` | Secret scanner, runs as pre-commit hook              |
 
 Installed to `~/.local/bin/` via `run_onchange_install-tools.sh.tmpl`. See each tool's `README.md` for usage.
 
@@ -141,6 +141,7 @@ Or, from a local copy of this repository:
 ```bash
 cp ~/.zshrc ~/.zshrc.bak
 chezmoi init --source /path/to/dotfiles
+ln -s /path/to/dotfiles ~/.local/share/chezmoi
 chezmoi diff
 chezmoi apply
 ```
