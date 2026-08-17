@@ -4,7 +4,6 @@
     line-numbers = true
     syntax-theme = ansi
     hyperlinks = true
-    width = auto
 
     file-style = bold yellow ul
     file-decoration-style = none
