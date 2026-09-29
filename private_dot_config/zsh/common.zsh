@@ -53,6 +53,18 @@ if [[ -s "$NVM_DIR/bash_completion" ]]; then
     source "$NVM_DIR/bash_completion"
 fi
 
+# Keep the active Node bin on PATH when nvm is installed.
+case ":$PATH:" in
+  *":${NVM_BIN:-$NVM_DIR}:"*) ;;
+  *)
+    if [[ -n "${NVM_BIN:-}" && -d "$NVM_BIN" ]]; then
+      export PATH="$NVM_BIN:$PATH"
+    elif [[ -d "$NVM_DIR" ]]; then
+      export PATH="$NVM_DIR:$PATH"
+    fi
+    ;;
+esac
+
 # ============================================================
 # Optional modern CLI tools
 # ============================================================

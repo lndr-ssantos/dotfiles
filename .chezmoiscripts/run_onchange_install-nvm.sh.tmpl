@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+# Install a pinned nvm release. Bump the version in the URL to re-run on every machine.
+# PROFILE=/dev/null keeps the installer from editing the chezmoi-managed ~/.zshrc.
+# Interactive shells load nvm from common.zsh.
+curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | PROFILE=/dev/null bash
+
+# Load nvm in this process without restarting the shell.
+# shellcheck disable=SC1091
+. "$HOME/.nvm/nvm.sh"
