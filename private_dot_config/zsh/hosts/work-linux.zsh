@@ -10,3 +10,16 @@ if [[ -z "${JAVA_HOME:-}" ]]; then
     fi
     [[ -n "${JAVA_HOME:-}" ]] && export PATH="$JAVA_HOME/bin:$PATH"
 fi
+
+# pnpm is installed only on this host.
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*|*:${PNPM_HOME}/bin:*) ;;
+  *)
+    if [[ -d "$PNPM_HOME/bin" ]]; then
+      export PATH="$PNPM_HOME/bin:$PATH"
+    elif [[ -d "$PNPM_HOME" ]]; then
+      export PATH="$PNPM_HOME:$PATH"
+    fi
+    ;;
+esac

@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+{{ if eq .role "work-linux" -}}
+# Install pnpm. A throwaway HOME keeps `pnpm setup` from editing the
+# chezmoi-managed ~/.zshrc. work-linux.zsh adds PNPM_HOME to PATH.
+pnpm_home="${HOME}/.local/share/pnpm"
+rc_home="$(mktemp -d)"
+trap 'rm -rf "$rc_home"' EXIT
+
+export PNPM_HOME="$pnpm_home"
+export HOME="$rc_home"
+export SHELL="/bin/zsh"
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+{{ end -}}
